@@ -1,0 +1,213 @@
+BITÁCORA DEL PROYECTO BASE CON INTEGRACIÓN CONTINUA
+
+Fecha de inicio: [10/04/2026]
+Nombre del proyecto: proyecto-ci-base
+
+---
+
+1. PREPARACIÓN DEL ENTORNO
+
+Se realizó la instalación de las herramientas necesarias para el desarrollo:
+
+* Instalación de NVM para Windows.
+* Instalación y uso de Node.js versión LTS mediante NVM.
+* Verificación de npm.
+* Instalación de Git.
+* Instalación de Docker Desktop.
+* Instalación de Visual Studio Code.
+
+Posteriormente, se instalaron las extensiones recomendadas:
+
+* ESLint
+* Prettier
+* Jest
+* SonarQube
+* Error Lens
+* GitLens
+* Docker Extension
+
+---
+
+2. CREACIÓN DEL PROYECTO
+
+Se creó la carpeta del proyecto y se inicializó:
+
+* Inicialización con npm init -y.
+* Inicialización de repositorio Git con git init.
+* Creación de estructura base:
+
+  * src/
+  * tests/
+  * .github/workflows/
+
+---
+
+3. CONFIGURACIÓN DE TYPESCRIPT
+
+Se instaló TypeScript y se generó el archivo tsconfig.json.
+
+ERROR ENCONTRADO:
+Se presentó una advertencia en VS Code relacionada con:
+"moduleResolution=node10 está en desuso"
+
+SOLUCIÓN:
+
+* Se cambió a "moduleResolution": "node"
+* Posteriormente la advertencia persistía por caché del servidor de TypeScript.
+* Se reinició el TS Server en VS Code.
+* Finalmente se decidió eliminar la propiedad moduleResolution para evitar conflictos y mantener compatibilidad con Jest y CommonJS.
+
+---
+
+4. CONFIGURACIÓN DE ESLINT Y PRETTIER
+
+Se instalaron las dependencias:
+
+* eslint
+* prettier
+* eslint-config-prettier
+* eslint-plugin-prettier
+* @typescript-eslint/parser
+* @typescript-eslint/eslint-plugin
+* eslint-plugin-import
+
+ERROR ENCONTRADO:
+Error ERESOLVE al instalar dependencias:
+
+Conflicto entre:
+
+* [eslint@10.x](mailto:eslint@10.x)
+* eslint-plugin-import (no compatible con esa versión)
+
+SOLUCIÓN:
+
+* Se desinstaló eslint
+* Se eliminaron node_modules y package-lock.json
+* Se reinstaló eslint en versión 9 compatible
+* Se volvieron a instalar todas las dependencias
+
+Esto permitió resolver correctamente el árbol de dependencias.
+
+---
+
+5. CONFIGURACIÓN DE JEST
+
+Se instaló Jest con soporte para TypeScript:
+
+* jest
+* ts-jest
+* @types/jest
+
+Se configuró jest.config.js y se crearon pruebas básicas.
+
+ERROR ENCONTRADO:
+El archivo de prueba tenía nombre incorrecto (indextest.ts).
+
+SOLUCIÓN:
+Se renombró a:
+tests/index.test.ts
+
+Esto permitió que Jest detecte correctamente los tests.
+
+---
+
+6. CONFIGURACIÓN DE SCRIPTS
+
+Se agregaron scripts en package.json:
+
+* test
+* lint
+* format
+* format:check
+* build
+
+Se verificó su funcionamiento ejecutando:
+
+npm run lint
+npm test
+npm run build
+
+---
+
+7. CONFIGURACIÓN DE HUSKY
+
+Se inicializó Husky con:
+
+npx husky-init
+
+Se configuraron hooks:
+
+* pre-commit → ejecuta lint-staged
+* pre-push → ejecuta npm test
+
+Esto evita subir código con errores.
+
+---
+
+8. CONFIGURACIÓN DE GITHUB ACTIONS
+
+Se creó el archivo:
+
+.github/workflows/ci.yml
+
+Incluyendo:
+
+* instalación de dependencias
+* auditoría de seguridad
+* validación de formato
+* lint
+* chequeo de TypeScript
+* ejecución de tests
+* build
+
+---
+
+9. PRUEBAS DEL SISTEMA
+
+Se ejecutaron pruebas locales:
+
+* npm run lint
+* npm test
+* npm run build
+
+Todos los procesos se ejecutaron correctamente.
+
+---
+
+10. SUBIDA A GITHUB
+
+Se realizó:
+
+* git add .
+* git commit
+* creación de repositorio en GitHub
+* git push
+
+Se verificó la ejecución del pipeline en GitHub Actions.
+
+---
+
+11. RESULTADO FINAL
+
+Se logró construir un proyecto base con:
+
+* control de versiones
+* validación automática de código
+* pruebas automatizadas
+* hooks de control antes de commit/push
+* integración continua con GitHub Actions
+
+El sistema garantiza calidad de código y automatización del flujo de desarrollo.
+
+---
+
+12. OBSERVACIONES
+
+Durante el proceso se identificó que:
+
+* Las versiones de dependencias pueden generar conflictos.
+* TypeScript presenta advertencias por configuraciones obsoletas.
+* Es importante limpiar node_modules ante errores de dependencias.
+* El uso de herramientas modernas requiere compatibilidad entre versiones.
+
+---
